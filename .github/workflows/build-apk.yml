@@ -30,16 +30,34 @@ jobs:
         run: npm install
 
       - name: Build Admin APK
-        run: node build.js admin "${{ github.event.inputs.server_url }}"
+        run: |
+          node build.js admin "${{ github.event.inputs.server_url }}"
+          cd apps/admin
+          npx cap add android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../../admin.apk
 
       - name: Build Teacher APK
-        run: node build.js teacher "${{ github.event.inputs.server_url }}"
+        run: |
+          node build.js teacher "${{ github.event.inputs.server_url }}"
+          cd apps/teacher
+          npx cap add android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../../teacher.apk
 
       - name: Build TV APK
-        run: node build.js tv "${{ github.event.inputs.server_url }}"
+        run: |
+          node build.js tv "${{ github.event.inputs.server_url }}"
+          cd apps/tv
+          npx cap add android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../../tv.apk
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
         with:
           name: school-apks
-          path: '**/*.apk'
+          path: |
+            admin.apk
+            teacher.apk
+            tv.apk
