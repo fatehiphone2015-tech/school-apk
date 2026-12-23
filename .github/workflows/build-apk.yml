@@ -29,8 +29,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Android APKs
-        run: node build.js "${{ github.event.inputs.server_url }}"
+      - name: Build Admin APK
+        run: node build.js admin "${{ github.event.inputs.server_url }}"
+
+      - name: Build Teacher APK
+        run: node build.js teacher "${{ github.event.inputs.server_url }}"
+
+      - name: Build TV APK
+        run: node build.js tv "${{ github.event.inputs.server_url }}"
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
